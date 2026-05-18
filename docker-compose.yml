@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # Main AI Agent service
+  agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - REST_API_BASE_URL=http://it-service:8001
+      - SOAP_API_BASE_URL=http://hr-service:8002
+    depends_on:
+      - it-service
+      - hr-service
+    networks:
+      - agent-network
+
+  # Mock IT Service (REST/JSON)
+  it-service:
+    build: .
+    command: python integrations/mock_servers.py it
+    ports:
+      - "8001:8001"
+    networks:
+      - agent-network
+
+  # Mock HR Service (SOAP/XML)
+  hr-service:
+    build: .
+    command: python integrations/mock_servers.py hr
+    ports:
+      - "8002:8002"
+    networks:
+      - agent-network
+
+networks:
+  agent-network:
+    driver: bridge

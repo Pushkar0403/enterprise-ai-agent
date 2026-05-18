@@ -1,0 +1,269 @@
+{
+  "info": {
+    "name": "Enterprise AI Agent",
+    "description": "API collection for the Enterprise AI Agent with multi-system integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Get OAuth Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set('accessToken', jsonData.access_token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials"
+            },
+            {
+              "key": "client_id",
+              "value": "enterprise-agent-client"
+            },
+            {
+              "key": "client_secret",
+              "value": "client-secret-12345"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/oauth/token",
+          "host": ["{{baseUrl}}"],
+          "path": ["oauth", "token"]
+        }
+      }
+    },
+    {
+      "name": "List Intents",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/intents",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "intents"]
+        }
+      }
+    },
+    {
+      "name": "Agent - Password Reset",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"I forgot my password and can't log in\",\n  \"employee_id\": \"EMP001\",\n  \"email\": \"john.doe@company.com\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/agent",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "agent"]
+        }
+      }
+    },
+    {
+      "name": "Agent - Software Request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"I need to install Visual Studio Code for development work\",\n  \"employee_id\": \"EMP001\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/agent",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "agent"]
+        }
+      }
+    },
+    {
+      "name": "Agent - Leave Query",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"How many vacation days do I have remaining?\",\n  \"employee_id\": \"EMP001\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/agent",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "agent"]
+        }
+      }
+    },
+    {
+      "name": "Agent - General Help",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"What can you help me with?\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/agent",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "agent"]
+        }
+      }
+    },
+    {
+      "name": "Classify Intent",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"I need to reset my password\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/classify",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "classify"]
+        }
+      }
+    },
+    {
+      "name": "Search Knowledge Base",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"password reset policy\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/search",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "search"]
+        }
+      }
+    }
+  ]
+}

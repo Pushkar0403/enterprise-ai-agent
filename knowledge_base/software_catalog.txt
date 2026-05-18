@@ -1,0 +1,47 @@
+SOFTWARE REQUEST CATALOG
+========================
+
+AVAILABLE SOFTWARE
+------------------
+
+Development Tools:
+- Visual Studio Code: Free, auto-approved
+- JetBrains IDEs (IntelliJ, PyCharm): Requires manager approval, license cost
+- GitHub Copilot: Requires manager approval
+- Docker Desktop: Free, auto-approved for developers
+- Postman: Free tier auto-approved
+
+Productivity:
+- Microsoft 365: Standard package for all employees
+- Slack: Standard for all employees
+- Zoom: Pro license available on request
+- Notion: Team license, manager approval required
+- Figma: Available for design team, others need approval
+
+Security:
+- 1Password: Standard for all employees
+- VPN Client: Auto-installed on company devices
+- Antivirus: Auto-installed, managed by IT
+
+Data & Analytics:
+- Tableau: License required, manager approval
+- Power BI: Included with Microsoft 365
+- Python/Anaconda: Auto-approved for analysts
+
+REQUEST PROCESS
+---------------
+1. Submit request through IT portal
+2. Manager approval (if required)
+3. IT reviews and provisions (1-3 business days)
+4. Installation notification sent to employee
+
+STANDARD PROVISIONING TIME
+--------------------------
+Auto-approved software: Same day
+Manager approval required: 1-2 business days after approval
+License purchase required: 3-5 business days
+
+CONTACT
+-------
+Software requests: software@company.com
+License questions: licensing@company.com

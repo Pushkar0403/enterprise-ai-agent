@@ -1,0 +1,30 @@
+IT POLICIES AND PROCEDURES
+===========================
+
+PASSWORD RESET POLICY
+---------------------
+All employees can request a password reset through the IT helpdesk.
+Password reset requests are processed within 15 minutes during business hours.
+For urgent access issues, contact the IT emergency line at ext. 5555.
+Passwords must be at least 12 characters with uppercase, lowercase, numbers, and symbols.
+Password resets require identity verification through employee ID and manager approval.
+Self-service password reset is available through the IT portal at itportal.company.com.
+
+NETWORK ACCESS
+--------------
+VPN access is required for remote work.
+VPN credentials are separate from domain credentials.
+Contact IT support for VPN setup and troubleshooting.
+Guest network access codes are valid for 24 hours.
+
+DEVICE MANAGEMENT
+-----------------
+All company devices must be enrolled in the device management system.
+Personal devices can access company email with MDM enrollment.
+Lost or stolen devices must be reported immediately to IT security.
+
+IT SUPPORT HOURS
+----------------
+Standard support: Monday-Friday 8AM-6PM
+Emergency support: 24/7 for critical issues
+Response time SLA: 4 hours for standard, 1 hour for critical
